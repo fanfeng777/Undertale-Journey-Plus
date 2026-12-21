@@ -1,6 +1,6 @@
 # Journey Plus
 
-Unofficial Windows mod for UNDERTALE · v0.2.0 preview · [中文](README.md)
+Unofficial Windows mod for UNDERTALE · v0.3.0 · [中文](README.md)
 
 Press **F6** or **Menu** during free movement to see controls. Press Z, Enter or gamepad A for settings. Use arrows, the D-pad or the left stick to navigate. Use X, Backspace or gamepad B to return. Tab switches between the guide and settings.
 
@@ -14,21 +14,17 @@ Press **F6** or **Menu** during free movement to see controls. Press Z, Enter or
 
 Select 1.5×, 2× or 3× walking speed and 2×, 4× or 8× text playback. The alternate letter keys are R, G, V and Q. The function keys remain active. Ctrl also opens the original menu, so press it after dialogue begins.
 
-## Build and install
+## Install or remove · Windows 10 / 11 x64
 
-Check the rights notice below first. Use your own compatible game copy. Close the game and back up both the original `data.win` and your saves. Restore the pre-mod file before upgrading.
+Check the rights notice below. Download **JourneyPlus-Setup.exe** from **Releases → Latest → Assets**. The installer works offline using the Windows .NET Framework. Players need no separate Node.js, CLI, or mod manager. The EXE is unsigned. Verify the SHA-256 published with the release.
 
-1. Extract the release archive to a writable folder outside the game directory.
-2. Install [Node.js](https://nodejs.org/) 22 or newer. Extract the Windows x64 CLI from [UndertaleModTool 0.9.2.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.9.2.0) with its dependencies.
-3. Run **Build.cmd**. Choose your game's `data.win` and then `UndertaleModCli.exe`. Or run the following command in the extracted folder with your own paths and a new output directory.
+1. Save and exit UNDERTALE. Open the EXE. It checks local Steam libraries. If needed, browse for the game’s **data.win** or drag that file onto the installer icon.
+2. Click **Install Journey Plus**. When it finishes, launch the game. Press F6 or Menu during free movement.
+3. Keep **data.win.journeyplus.bak** private and beside the installed data file. To uninstall, exit the game, reopen the installer, choose **Uninstall and restore**, and confirm. It verifies the pair before restoring the original.
 
-```powershell
-node .\build.cjs "..\game\data.win" "..\tools\UndertaleModCli.exe" ".\PRIVATE-BUILD"
-```
+Already using v0.2? The gameplay is unchanged. You can keep that version. To migrate, first restore your own pre-mod backup. Unsupported files, missing or mismatched backups and other modifications are never forcibly overwritten.
 
-4. Only after a successful build, copy the new `data.win` from the indicated private directory into your game folder. Start the game and check F6 during free movement. To uninstall, close the game and restore your original file.
-
-The builder works on a copy. Keep every build directory private, including failed builds. No game assets, compiled game files, save data or third-party tools are bundled.
+The installer uses your local game copy. No game assets, standalone game data, third-party compiler, saves or telemetry are bundled. It reads Steam library locations and checks for a running game. See the [maintainer guide](installer/README.md) to build from source.
 
 ## Limits
 

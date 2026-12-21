@@ -1,10 +1,24 @@
 # Journey Plus
 
-**UNDERTALE 非官方便捷功能 Mod · v0.2.0 · Windows 试玩版**
+**UNDERTALE 非官方便捷功能 Mod · v0.3.0 · Windows 10 / 11 x64**
 
-在自由探索时切换快走、传送到存档点，在普通剧情对话中开启自动翻页或按住快放。随时按 **F6** 或手柄 **Menu** 查看当前按键。
+从 **Releases → Latest → Assets** 下载 **JourneyPlus-Setup.exe** 即可。新版安装器离线运行，无需单独安装 Node.js、编译工具或 Mod 管理器。GitHub 自动生成的 Source code 压缩包供开发者使用。
 
 [English guide](README.en.md) · [更新记录](CHANGELOG.md) · [许可](LICENSE)
+
+## 安装与卸载
+
+1. 先阅读下方版权说明，确认可以使用。保存进度并正常退出 UNDERTALE。
+2. 双击 **JourneyPlus-Setup.exe**。程序会查找 Steam 游戏库并检查版本。找不到时点击「选择文件」，或将游戏目录的 **data.win** 拖到安装器图标上。
+3. 出现「游戏版本兼容」时，点击 **安装 Journey Plus**。看到「安装完成」后，从 Steam 启动游戏，在可以走动时按 F6 或手柄 Menu。
+
+程序会在游戏目录保留 **data.win.journeyplus.bak**。请勿删除或分享它。传送前仍建议正常存档。
+
+**卸载**时退出游戏，再次运行同一个程序。点击「卸载并还原」并确认。工具会先核对备份与当前文件是否配套，还原成功后备份恢复为原文件名。
+
+**从 v0.2 手动版迁移**时，先用自己的安装前备份还原，再运行新版安装器。玩法与 v0.2.0 相同，已经正常使用旧版的玩家也可继续使用原版 Mod。安装器不会接管没有配套备份的旧安装。
+
+**不兼容提示**通常表示版本、汉化布局或其他 Mod 改动不同。请保留现有文件和备份，勿强行覆盖。工具仅支持符合检查的版本，不能保证适配所有 Steam 构建。下载的 EXE 未进行厂商代码签名，请核对 Release 中列出的 SHA-256。仅从本项目发布页获取文件。
 
 ## 如何操作
 
@@ -20,27 +34,9 @@
 
 键盘备用方案依次用 R、G、V、Q 控制快走、传送、自动和快放。功能键始终可用。若输入法拦截字母键，优先使用功能键。游戏本身也会把 Ctrl 当成菜单键，等对话出现后再按住，或改用 F9。
 
-## 在自己的电脑上构建
+## 开发者构建
 
-发布包只含原创脚本、站点表和文档。需要自备有权使用的 Windows 游戏副本。请先阅读下方授权说明。
-
-1. 下载本页 Releases 的 ZIP，解压到游戏目录以外的可写文件夹。请勿直接在压缩包里运行。
-2. 安装 [Node.js](https://nodejs.org/) 22 或更新版。下载并解压 [UndertaleModTool 0.9.2.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.9.2.0) 的 Windows x64 **CLI** 版本，保留同目录依赖。
-3. 正常退出游戏，单独备份原来的 `data.win` 和存档。已安装旧版 Journey Plus 时，先恢复安装前的游戏文件。
-4. 双击 **Build.cmd**，先选择游戏的 `data.win`，再选择官方 `UndertaleModCli.exe`。成功后会在脚本旁创建新的 `PRIVATE-BUILD` 文件夹，如遇重名会自动编号。
-5. 仅在成功提示出现后，把新生成的 `data.win` 复制到游戏目录，替换已备份的同名文件。启动游戏，等到可自由行动时按 F6 验证。
-
-**卸载**时先退出游戏，再用之前的备份恢复 `data.win`。不要用来源不明的整包覆盖游戏。
-
-### 命令行
-
-也可以在解压目录打开 PowerShell 执行以下命令。把输入和工具路径改为实际位置，确保最后一个目录尚不存在。
-
-```powershell
-node .\build.cjs "..\game\data.win" "..\tools\UndertaleModCli.exe" ".\PRIVATE-BUILD"
-```
-
-构建器在独立工作副本中处理六个事件，核对输入文件未变，并检查输出。发生错误时停止，不要安装失败目录里的任何文件。
+普通玩家无需执行本节。维护者可在独立目录使用 Node.js 22+ 和 [UndertaleModTool CLI 0.9.2.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.9.2.0) 运行 Build.cmd。只在有权使用的副本上构建。离线安装器的打包和验证见 [installer/README.md](installer/README.md)。
 
 ## 兼容范围和限制
 
@@ -53,7 +49,7 @@ node .\build.cjs "..\game\data.win" "..\tools\UndertaleModCli.exe" ".\PRIVATE-BU
 
 ## 隐私和反馈
 
-Mod 无需账号，不包含遥测或联网功能。构建脚本不读取游戏存档。请将生成的游戏文件、中间文件和日志留在本机。报告问题时只需提供游戏版本、Mod 版本、触发步骤和去掉路径的错误摘要。请勿上传存档、完整日志、账号信息或游戏资源。
+安装器只在本机查询 Steam 库路径、游戏是否运行以及目标文件是否兼容。不会访问存档、收集设备标识或发送遥测。安装时会在同一目录暂存新文件并保留原件。程序不捆绑完整游戏、汉化包、原版素材、Node.js 或第三方编译器。请勿上传生成的游戏文件、备份、个人路径、完整日志或存档。反馈问题时请只附版本和复现步骤。
 
 ## 版权与许可
 

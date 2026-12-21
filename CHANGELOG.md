@@ -1,5 +1,12 @@
 # Journey Plus
 
+## v0.3.0 · Offline Windows installer
+
+- One Windows x64 executable with Steam library detection, file selection and drag-and-drop.
+- Local compatibility checks, automatic backup, verified restore and refusal to overwrite a mismatched installation.
+- English and Simplified Chinese installer UI. Gameplay matches the v0.2.0 public release.
+- 玩家下载 JourneyPlus-Setup.exe 即可，无需另外下载构建工具。安装时自动备份，卸载时校验还原。
+
 ## v0.2.0 · Windows preview
 
 - Added an in-game guide matching each action with its keyboard and Xbox-style controls.
