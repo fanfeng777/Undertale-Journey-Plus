@@ -1,5 +1,5 @@
 'use strict'
-// Journey Plus 0.3.0 | LicenseRef-MITNC-1.0
+// Journey Plus v1 | LicenseRef-MITNC-1.0
 // This build operates on a private working copy. It never installs into a game directory.
 const fs = require('node:fs')
 const path = require('node:path')
@@ -102,7 +102,7 @@ function main() {
   for (const sub of ['orig/CodeEntries','orig','patched','']) {
     if (fs.readdirSync(at(sub)).length === 0) fs.rmdirSync(at(sub))
   }
-  console.log('Journey Plus 0.3.0 built. Your input is unchanged. Keep the entire output folder private.')
+  console.log('Journey Plus v1 built. Your input is unchanged. Keep the entire output folder private.')
 }
 try { main() } catch (err) {
   console.error('Build stopped. Do not install an incomplete output. Keep build logs private.')

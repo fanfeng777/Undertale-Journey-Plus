@@ -34,7 +34,7 @@ assert(a.b.subarray(begin,limit).equals(cn.b.subarray(begin,limit)))
 assert(a.b.subarray(a.pool,a.end).equals(cn.b.subarray(cn.pool,cn.end)))
 assert(b.b.subarray(b.pool,b.end).equals(zh.b.subarray(zh.pool,zh.end)))
 assert(a.b.subarray(a.pool,a.end).equals(b.b.subarray(b.pool,b.pool+a.end-a.pool)))
-// A fixed, audited set of insertion boundaries for the v0.2.0 GML and CLI 0.9.2.0.
+// A fixed, audited set of insertion boundaries for the v1 GML and CLI 0.9.2.0.
 // Fail if a different compiler, script or game layout changes the boundaries.
 const spans=[
   [3179,40,148],[3179,1224,84],[3181,0,584],[5506,1664,2864],

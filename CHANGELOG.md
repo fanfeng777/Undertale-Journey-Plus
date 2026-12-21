@@ -1,5 +1,12 @@
 # Journey Plus
 
+## v1 · 第一版 / First edition
+
+- 在自由行动时按 F6 或手柄 Menu 查看按键，切换快走、返回可用的存档点，或让普通对话自动翻页。按住 F9 或 RB 可以临时快放对话。
+- Windows 安装器统一为 `JourneyPlus-v1-Setup.exe`。原有 v0.3.0 安装无需重装，保留配套备份即可使用 v1 还原。
+- Press F6 or Menu while exploring to see the controls. Toggle run, travel to a save point, let dialogue advance automatically or hold F9 or RB to speed through text.
+- The installer and player guides now use v1. Gameplay is unchanged from v0.3.0. No reinstall is needed. Keep the matching backup for verified restore.
+
 ## v0.3.0 · Offline Windows installer
 
 - One Windows x64 executable with Steam library detection, file selection and drag-and-drop.

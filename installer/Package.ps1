@@ -13,7 +13,7 @@ $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $license=Join-Path (Split-Path $PSScriptRoot -Parent) 'LICENSE'
 $plan=Join-Path $dir 'plan.gz'
 $icon=Join-Path $dir 'icon.ico'
-$exe=Join-Path $dir 'JourneyPlus-Setup.exe'
+$exe=Join-Path $dir 'JourneyPlus-v1-Setup.exe'
 node "$PSScriptRoot\recipe.cjs" $English $EnglishMod $Chinese $ChineseMod $plan
 if($LASTEXITCODE -ne 0){throw 'Recipe generation failed'}
 node "$PSScriptRoot\icon.cjs" $icon

@@ -8,11 +8,13 @@ using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Journey Plus Setup")]
+[assembly: AssemblyTitle("Journey Plus v1 Setup")]
+[assembly: AssemblyProduct("Journey Plus v1")]
 [assembly: AssemblyCompany("Journey Plus Contributors")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Journey Plus Contributors")]
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("v1")]
 
 namespace JourneyPlus {
     internal sealed class Setup : Form {
@@ -66,7 +68,7 @@ namespace JourneyPlus {
         }
         Setup(string selected) {
             file=selected;
-            Text="Journey Plus   /   0.3.0";
+            Text="Journey Plus v1";
             ClientSize=new Size(580,452);
             BackColor=ink;
             ForeColor=Color.White;
@@ -77,7 +79,7 @@ namespace JourneyPlus {
             AutoScaleMode=AutoScaleMode.None;
             DoubleBuffered=true;
             Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-            TextAt(80,22,345,40,28,Color.White,true).Text="Journey Plus";
+            TextAt(80,22,345,40,28,Color.White,true).Text="Journey Plus v1";
             subtitle=TextAt(82,61,365,23,13,dim,false);
             lang=ActionAt(450,32,98,38,delegate{zh=!zh; UpdateLabels();});
             pathLabel=TextAt(32,110,363,32,15,Color.White,true);
@@ -95,7 +97,7 @@ namespace JourneyPlus {
             about.ForeColor=mint;
             about.TextAlign=ContentAlignment.MiddleLeft;
             var version=TextAt(368,406,180,32,12,dim,false);
-            version.Text="WINDOWS  x64    /    0.3.0";
+            version.Text="WINDOWS  x64    /    v1";
             version.TextAlign=ContentAlignment.MiddleRight;
             UpdateLabels();
             Shown+=delegate{CheckPath(file==null);};
@@ -179,7 +181,7 @@ namespace JourneyPlus {
             } else if(state==Status.Ready){
                 status.Text=T("游戏版本兼容","Compatible game found");
                 detail.Text=T("安装快走、传送和对话控制。原文件将自动备份在游戏目录，文件名为 data.win.journeyplus.bak。","Adds run, travel and dialogue controls. The original is automatically backed up as data.win.journeyplus.bak.");
-                change.Text=T("安装 Journey Plus","Install Journey Plus");
+                change.Text=T("安装 Journey Plus v1","Install Journey Plus v1");
             } else if(state==Status.Installed){
                 status.Text=T("已安装 Journey Plus","Journey Plus is installed");
                 detail.Text=T("按 F6 或手柄 Menu 查看按键。卸载将还原已验证的安装前备份。","Press F6 or Menu in the game. Uninstall restores the verified pre-install backup.");

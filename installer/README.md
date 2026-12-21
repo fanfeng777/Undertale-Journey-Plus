@@ -1,6 +1,6 @@
 # Building the offline installer
 
-Players can download **JourneyPlus-Setup.exe** from the latest Release. These steps are for maintainers. Only use authorized game copies and keep all intermediate files outside the source tree. The project license does not convey rights to the game.
+Players can download **JourneyPlus-v1-Setup.exe** from the v1 release. These steps are for maintainers. Only use authorized game copies and keep all intermediate files outside the source tree. The project license does not convey rights to the game.
 
 ## Reference builds
 
