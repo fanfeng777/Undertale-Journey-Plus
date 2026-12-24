@@ -1,5 +1,12 @@
 # Journey Plus
 
+## v1.0.1 · 安装器修复 / Windows installer fix
+
+- 修复检测结束后主按钮无法点击的问题。现在可以正常选择文件、重试、安装或卸载并还原。
+- 下载 `JourneyPlus-v1.0.1-Setup.exe`，右下角显示 v1.0.1。游戏功能和备份格式保持不变，已安装的玩家无需重装。
+- Fixed the primary button staying disabled after the game check. Locate, Retry, Install and Uninstall now work again. The lower right corner shows v1.0.1.
+- Gameplay and backup format are unchanged. Existing installations need no update.
+
 ## v1 · 第一版 / First edition
 
 - 在自由行动时按 F6 或手柄 Menu 查看按键，切换快走、返回可用的存档点，或让普通对话自动翻页。按住 F9 或 RB 可以临时快放对话。

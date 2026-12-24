@@ -1,10 +1,12 @@
-# Journey Plus v1
+# Journey Plus v1.0.1
 
 **Free, unofficial mod for UNDERTALE** · Windows 10 / 11 x64 · [中文](README.md)
 
 Backtracking to talk to someone you missed? Pick a faster walking speed or travel to an available save point. Let dialogue advance on its own, or hold a button to speed through familiar lines. You still make every choice.
 
-**Download**　Open **Releases → Journey Plus v1 → Assets** in this repository. You only need **`JourneyPlus-v1-Setup.exe`** and a compatible Windows copy of UNDERTALE. The installer runs offline with no extra downloads.
+**Download**　Open **Releases → Journey Plus v1.0.1 → Assets** and download **`JourneyPlus-v1.0.1-Setup.exe`**. The installer runs offline with no extra downloads.
+
+**Install button greyed out?** Close the old installer and open the one marked **v1.0.1** in the lower right. It fixes the button that stayed disabled after the game check. If the mod already works, keep your backup and carry on playing. No reinstall is needed.
 
 [Get started](#get-started) · [Controls](#controls) · [FAQ](#faq) · [Release history](CHANGELOG.md) · [Rights](#rights)
 
@@ -52,11 +54,11 @@ If you used the v0.3.0 installer, you can keep playing. The gameplay is unchange
 
 **How do I uninstall?**
 
-Exit the game, run `JourneyPlus-v1-Setup.exe` again and choose **Uninstall and restore**. Confirm to restore the verified backup. If the files do not match, keep both to avoid losing other changes.
+Exit the game, run `JourneyPlus-v1.0.1-Setup.exe` and choose **Uninstall and restore**. Confirm to restore the verified backup. If the files do not match, keep both to avoid losing other changes.
 
 ## Downloads and privacy
 
-Get the unsigned installer from the v1 release in this repository. Compare its SHA-256 with the release notes or `SHA256SUMS.txt`. The source archives are for developers.
+Get the unsigned installer from the latest release in this repository. Compare its SHA-256 with the release notes or `SHA256SUMS.txt`. The source archives are for developers.
 
 The installer checks local Steam libraries, whether the game is running, the game file and its backup. It does not access saves, collect account or device identifiers, or send telemetry. When reporting an issue, give the version and steps to reproduce it. Keep game files, saves, backups, logs and personal paths private.
 

@@ -20,4 +20,8 @@ node "$PSScriptRoot\icon.cjs" $icon
 if($LASTEXITCODE -ne 0){throw 'Icon generation failed'}
 & $compiler /nologo /target:winexe /platform:x64 /codepage:65001 /debug- /optimize+ "/out:$exe" "/win32icon:$icon" "/resource:$plan,plan" "/resource:$license,license" /r:System.Windows.Forms.dll /r:System.Drawing.dll "$PSScriptRoot\Setup.cs" "$PSScriptRoot\Install.cs" "$PSScriptRoot\Patch.cs"
 if($LASTEXITCODE -ne 0){throw 'Compiler error'}
-Get-FileHash -LiteralPath $exe | ForEach-Object Hash
+# Keep the v1 assembly identity and give the player download its patch version.
+$version=(Get-Item -LiteralPath $exe).VersionInfo.ProductVersion
+if($version -notmatch '^v[0-9]+(\.[0-9]+){2}$'){throw 'Unexpected installer version'}
+$release=Rename-Item -LiteralPath $exe -NewName "JourneyPlus-$version-Setup.exe" -PassThru
+Get-FileHash -LiteralPath $release.FullName | ForEach-Object Hash

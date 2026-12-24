@@ -50,3 +50,29 @@ Assert-JourneyHash $target $built
 Assert-JourneyHash $Original $initial
 Assert-JourneyHash $Expected $built
 'PASS missing backup, modified output, corrupt backup, unchanged references'
+
+# Check the same binary through WinForms as well as the command line.
+# Windows uses a separate process for each case so it gets its own UI culture.
+$uiFolder=(New-Item -ItemType Directory -Path (Join-Path $folder 'ui')).FullName
+$probe=Join-Path $uiFolder 'TestUi.exe'
+$compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+& $compiler /nologo /target:exe /platform:x64 /codepage:65001 /debug- /optimize+ "/out:$probe" /r:System.Windows.Forms.dll /r:System.Drawing.dll "$PSScriptRoot\TestUi.cs"
+if($LASTEXITCODE -ne 0){throw 'WinForms test compilation failed'}
+function Assert-JourneyUi([string]$InputPath,[string]$Scenario,[string]$Culture) {
+    & $probe $program $InputPath $Scenario $Culture
+    if($LASTEXITCODE -ne 0){throw "WinForms regression: $Scenario ($Culture)"}
+}
+$uiTarget=Join-Path $uiFolder 'data.win'
+Assert-JourneyUi $uiTarget 'Missing' 'en-US'
+Assert-JourneyUi $target 'Conflict' 'zh-CN'
+Copy-Item -LiteralPath $bak -Destination $uiTarget
+Assert-JourneyUi $uiTarget 'Unsupported' 'en-US'
+Copy-Item -LiteralPath $Original -Destination $uiTarget -Force
+New-Item -ItemType File -Path (Join-Path $uiFolder 'test-copy-only.flag') | Out-Null
+Assert-JourneyUi $uiTarget 'InstallCopy' 'zh-CN'
+Assert-JourneyHash $uiTarget $built
+Assert-JourneyHash "$uiTarget.journeyplus.bak" $initial
+Assert-JourneyUi $uiTarget 'Installed' 'en-US'
+Assert-JourneyHash $Original $initial
+Assert-JourneyHash $Expected $built
+'PASS WinForms actions, rescan, retry, install, backup and restore availability'

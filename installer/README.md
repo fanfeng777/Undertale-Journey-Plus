@@ -1,6 +1,6 @@
 # Building the offline installer
 
-Players can download **JourneyPlus-v1-Setup.exe** from the v1 release. These steps are for maintainers. Only use authorized game copies and keep all intermediate files outside the source tree. The project license does not convey rights to the game.
+Players can download **JourneyPlus-v1.0.1-Setup.exe** from the v1.0.1 release. These steps are for maintainers. Only use authorized game copies and keep all intermediate files outside the source tree. The project license does not convey rights to the game.
 
 ## Reference builds
 
@@ -17,6 +17,8 @@ Build both reference outputs using `node build.cjs <Input> <UndertaleModCli.exe>
 ```
 
 Use the generated EXE for $exe. Supply full data file paths for the four game inputs. Test directories must not already exist. Tests intentionally retain private test copies including a damaged test backup. Never publish those directories.
+
+The tests also compile a separate WinForms test program in each private test directory. It checks the primary button during and after background work, invokes the install handler on a marked test copy, and verifies the backup and output. It also checks rescan, retry and restore availability. The test program is never included in the installer.
 
 ## What ships
 

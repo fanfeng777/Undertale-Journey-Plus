@@ -13,8 +13,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Journey Plus Contributors")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Journey Plus Contributors")]
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("v1")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyInformationalVersion("v1.0.1")]
 
 namespace JourneyPlus {
     internal sealed class Setup : Form {
@@ -97,7 +97,7 @@ namespace JourneyPlus {
             about.ForeColor=mint;
             about.TextAlign=ContentAlignment.MiddleLeft;
             var version=TextAt(368,406,180,32,12,dim,false);
-            version.Text="WINDOWS  x64    /    v1";
+            version.Text="WINDOWS  x64    /    v1.0.1";
             version.TextAlign=ContentAlignment.MiddleRight;
             UpdateLabels();
             Shown+=delegate{CheckPath(file==null);};
@@ -113,19 +113,25 @@ namespace JourneyPlus {
             }
             using(var pen=new Pen(panel)){g.DrawLine(pen,32,94,548,94);g.DrawLine(pen,32,157,548,157);g.DrawLine(pen,32,399,548,399);}
         }
+        void SetBusy(bool value) {
+            busy=value;
+            progress.Visible=value;
+            change.Enabled=browse.Enabled=rescan.Enabled=lang.Enabled=!value;
+        }
         void Run(Func<Status> work,Action<Status> finish,string label) {
             if(busy)return;
-            busy=true;progress.Visible=true;
-            change.Enabled=browse.Enabled=rescan.Enabled=lang.Enabled=false;
+            SetBusy(true);
             status.Text=label;status.ForeColor=mint;detail.Text="";
             var runner=new BackgroundWorker();
             runner.DoWork+=delegate(object s,DoWorkEventArgs e){e.Result=work();};
             runner.RunWorkerCompleted+=delegate(object s,RunWorkerCompletedEventArgs e){
-                busy=false;progress.Visible=false;
-                browse.Enabled=rescan.Enabled=lang.Enabled=true;
-                finish(e.Error==null?(Status)e.Result:Status.Failed);
-                runner.Dispose();
-                UpdateLabels();
+                try {
+                    finish(e.Error==null?(Status)e.Result:Status.Failed);
+                    UpdateLabels();
+                } finally {
+                    SetBusy(false);
+                    runner.Dispose();
+                }
             };
             runner.RunWorkerAsync();
         }
